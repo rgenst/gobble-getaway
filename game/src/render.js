@@ -177,8 +177,12 @@ function drawHud(ctx, world) {
   ctx.fillText(`Score ${Math.floor(world.score)}`, 28, 36);
   ctx.font = 'bold 16px Georgia';
   ctx.fillText(`Corn ${world.corn}/${stage.cornNeeded}   Lives ${'♥'.repeat(Math.max(0, world.turkey.lives))}`, 28, 58);
+  ctx.fillStyle = 'rgba(43,22,8,0.82)';
+  roundRect(ctx, VIEW.width - 330, 12, 316, 54, 12); ctx.fill();
+  ctx.fillStyle = PALETTE.cream;
   ctx.textAlign = 'right';
-  ctx.fillText(stage.name, VIEW.width - 24, 36);
+  ctx.font = 'bold 19px Georgia';
+  ctx.fillText(stage.name, VIEW.width - 28, 36);
   ctx.font = '14px Georgia';
   ctx.fillText(world.corn >= stage.cornNeeded ? 'Gate open — run right!' : 'Collect corn to open the gate', VIEW.width - 24, 58);
   if (world.messageTime > 0) {
